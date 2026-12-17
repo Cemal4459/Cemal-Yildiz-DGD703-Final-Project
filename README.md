@@ -1,99 +1,128 @@
-# Mummy Maze
+# Shadow Hop
 
-> Escape a pyramid maze, grabbing treasure before the mummy catches you.
+> Guide a color-changing ball across a field of islands before your moves run out.
 
 **Name:** Cemal Yıldız · **Student No:** 240404008 · **GitHub:** [Cemal4459](https://github.com/Cemal4459)
 **Unity version:** 6000.3.10f1
-**Figma board:** [Mummy Maze UI Board](https://www.figma.com/design/wX6czvsDjL4eowLEEuhusc/Mummy-Maze-UI-Board)
+**Figma board:** [Shadow Hop UI Board](https://www.figma.com/design/ctPcwIq4bpsQng6DmVCdhN/Shadow-Hop-UI-Board) (page "Board" has the screens, page "UI Kit" has the sprites that are used in the game)
 
 ## 1. Concept
 
-Mummy Maze is a 2D top-down maze game set inside an Egyptian pyramid. The player is an explorer who collects golden scarabs and searches for three keys while a mummy wakes up and chases them. The goal is to unlock the exit and escape alive.
+Shadow Hop is a single-player PC puzzle game. A round ball starts every board as white and has to hop from START to FINISH across scattered islands. The islands are not laid out as a tidy grid: each one is an irregular shape, either white, black or a mint FLIP island. The player reads the distances, plans a route and clicks.
 
 ## 2. Core Mechanic
 
-- **The player:** walks through the maze, collects scarabs (score) and keys, and stays away from the mummy, which gets faster over time.
-- **Win when:** all 3 keys are collected and the player reaches the exit.
-- **Lose when:** the mummy catches the player 3 times (lives reach 0).
+- **Hop:** click an island with the mouse and the ball jumps to it. It can only land on an island of **its own color** that is within jumping range. A soft ring around the ball shows that range. A click during a hop is queued and played as soon as the ball lands.
+- **FLIP island:** accepts either color and switches the ball from white to black (or back) when it lands. Once black, the ball can walk across the black islands.
+- **Moves:** every successful jump costs one move (shown as dots in the HUD). Clicking an illegal island costs nothing and shows a hint.
+- **Win:** reach FINISH. **Lose:** run out of moves, or have no legal island left in range.
+- **Stars and score:** +10 per jump, a bonus for finishing, and 1 to 3 stars (3 stars = the shortest possible route). Best score and stars are saved.
+- **Helpers:** Undo takes back a jump for free. Hint shows the next island of the shortest route and costs 15 points. Board 1 also shows a glowing guide ring, so it works as the tutorial.
+- **Levels:** 5 boards with budgets of 6, 7, 9, 8 and 10 moves. Every board was checked with a breadth-first search (the same search powers the hint). The shortest solutions take 5, 6, 8, 7 and 9 moves, so each board can be won.
 
 ## 3. Controls
 
-| Key / Input | Action |
+| Input | Action |
 |---|---|
-| W A S D / Arrow keys | Move |
-| ESC | Pause |
-| Mouse | Use menus |
+| Left mouse button | Jump to an outlined island, or press a button |
+| Esc | Pause |
+| R | Restart the board |
+| U | Undo the last jump |
+| H | Hint |
 
 ## 4. UI Vision
 
-- **Feel:** mysterious and a little tense, but friendly and cartoon-like. Menus look like broken sandstone blocks inside a torch-lit tomb, with a mummy waiting in the corner.
-- **Inspirations:**
-  - *Temple Run*: stone and gold buttons that instantly say "ancient temple".
-  - *Pac-Man*: a very clear HUD, so the player never looks away from the chaser for long.
-  - *Hades*: decorative titles combined with easy-to-read body text.
-- **How it helps the player:** lives, keys (0/3), score and time are visible at a glance. The screen edges flash red when the mummy is close, so the player feels the danger without reading anything.
+The two colors of the ball are the two colors of the game: ivory and ink-black on a deep slate background. Mint outlines mark the islands the ball can legally reach and a trail of dots shows the jump. The HUD keeps the board name, the moves left (one dot per move, they turn red when only two are left) and the score at the top, so the player never has to look away from the board. Every screen uses the same rounded buttons, panels, sliders and icons, which were designed in Figma and exported as one sprite sheet.
 
 ## 5. Style Guide
 
 | Item | Choice |
 |---|---|
-| Fonts | Cinzel Decorative (titles), Nunito (body and buttons) |
-| Colours | `#1C1410` background, `#E0B04A` gold (titles, borders), `#F3E3C3` sand (text), `#1F8A8A` teal (progress, highlights), `#B23A2E` red (danger) |
-| Button style | Broken sandstone blocks with an Egyptian symbol and carved lettering; sinks when pressed (sprite swap) and punches on click |
-| Reference resolution | 1920 × 1080, Match 0.5 |
+| Fonts | Cinzel Decorative (titles), Nunito (HUD, buttons and body text) |
+| Colors | `#161B28` ink, `#F5F1DF` ivory, `#76E8C2` mint, `#6C7C8F` muted, `#25364A` slate, `#F6C453` star gold, `#FF7676` danger |
+| Buttons | Rounded 9-slice buttons with a thick bottom lip: mint (main action), ivory (secondary), ink (leave / quit) |
+| Panels | Dark rounded panel with a soft shadow, used for Settings, Pause and Result |
+| Reference resolution | 1920 x 1080, Scale With Screen Size (match 0.5). The playfield scales to fit any window |
 
 ## 6. Project Structure
 
 ```
 Assets/
-  Scenes/    Splash, MainMenu, Game
-  Scripts/   ButtonPunch, TitleBreathe, MainMenu, SplashScreen, ReturnToMenu
-  Art/UI/    stone buttons, panel, loading bar, tomb background
-  Fonts/     font files and TMP font assets
-  Prefabs/   StoneButton
-  Audio/     sounds and music (not added yet)
+  Scenes/     Splash, MainMenu, Game
+  Scripts/    SplashScreen, MainMenu, MenuSettings, MenuHero, ShadowHop, IslandShape,
+              ButtonPunch, PointerHover, TitleBreathe,
+              UiKit, Fx, Sfx, SceneFader
+  Editor/     UiKitImporter (slices the Figma sprite sheet), ShadowHopSceneBuilder (applies the kit to the scenes)
+  Resources/UI/  UI_Kit.png (sprite sheet exported from Figma)
+  Art/UI/     UI_Background_Shadow.png (background exported from Figma)
+  Fonts/      font files and TMP font assets
+  Audio/      ShadowTheme.wav (menu and game loop)
 ```
 
-- **Scenes in Build order:** 0 Splash · 1 MainMenu · 2 Game
-- **Naming:** PascalCase, no spaces, no Turkish characters (e.g. `UI_Button_Play.png`, `ButtonPunch.cs`)
+- **Scenes in Build order:** 0 Splash · 1 MainMenu · 2 Game. All five boards live inside the Game scene.
+- **Naming:** PascalCase, no spaces, no Turkish characters.
 - DOTween stays in `Assets/Plugins/`, where it installs itself.
 
 ## 7. Screen List
 
 | # | Screen | What's on it | Goes to | Status |
 |---|---|---|---|---|
-| 1 | Splash | Logo, loading bar | Main Menu (auto) | In Unity |
-| 2 | Main Menu | Title, Play, Settings, Quit | Game, Settings | Done |
-| 3 | Settings | Volume slider, music toggle, quality dropdown, Back | Main Menu / Pause | Wireframed |
-| 4 | Game HUD | Score, time, lives, key counter, Pause button | Pause, Game Over / Win | Wireframed |
-| 5 | Pause | Resume, Settings, Main Menu | Game, Settings, Main Menu | Wireframed |
-| 6 | Game Over / Win | Result, score, time, Restart, Main Menu | Game, Main Menu | Wireframed |
-
-Status: Planned / Wireframed / In Unity / Done
+| 1 | Splash | Logo with a bouncing ball, loading bar | Main Menu (automatic) | Done |
+| 2 | Main Menu | Title, hopping ball, Play, Settings, Quit | Game, Settings | Done |
+| 3 | Settings | Volume slider, music toggle, quality dropdown, Back | Main Menu / Pause | Done |
+| 4 | Game | Islands, ball, level, moves, score, Restart, Undo, Hint, Pause | Pause, Result | Done |
+| 5 | Pause | Resume, Settings, Main Menu | Game, Settings, Main Menu | Done |
+| 6 | Result | Stars, score, best score, Next level / Try again, Replay, Main Menu | Game, Main Menu | Done |
 
 ## 8. Juice List
 
 | # | Where | Effect | Trigger | DOTween | Status |
 |---|---|---|---|---|---|
-| 1 | All buttons | Punch scale | Click | `DOPunchScale` | Done |
+| 1 | All buttons | Grow on hover, sink on press, punch on click, click and hover sounds | Mouse | `DOScale`, `DOPunchScale` | Done |
 | 2 | Main Menu title | Breathing | Always (loop) | `DOScale` + Yoyo | Done |
-| 3 | Splash bar | Fill, then punch | Scene start | `DOFillAmount`, `DOPunchScale` | Done |
-| 4 | Score text | Pop | Scarab collected | `DOPunchScale` | Planned |
-| 5 | Screen edges | Red pulse | Mummy is close | `DOFade` + Yoyo | Planned |
-| 6 | Game Over / Win panel | Scale in + fade | Game ends | `DOScale`, `DOFade` | Planned |
+| 3 | Main Menu | A ball hops across three islands and flips color | Always (loop) | `DOVirtual.Float` | Done |
+| 4 | Splash logo | Scale up and fade in | Scene start | `DOScale`, `DOFade` | Done |
+| 5 | Splash ball and bar | Ball bounces while the bar fills, then both punch | Loading | `DOAnchorPosY`, `DOFillAmount`, `DOPunchScale` | Done |
+| 6 | Splash screen | Fade out, then the Main Menu opens | Bar full | `DOFade` | Done |
+| 7 | Settings panel | Scale and fade in, faster on close, slider ticks and toggle sounds | Open / Back | `DOScale`, `DOFade` | Done |
+| 8 | Scene changes | Fade to black and back | Play, Main Menu | `DOFade` | Done |
+| 9 | Board start | Big level number, islands pop in one by one, ball drops and bounces | Board starts | `DOScale`, `DOAnchorPos` | Done |
+| 10 | Ball | Squash before the hop, stretch in the air, squash on landing, shadow shrinks with height, dot trail | Legal island clicked | `DOVirtual.Float`, `DOScale` | Done |
+| 11 | Landing | Ripple ring, dot burst, island pop, score count-up | Ball lands | `DOScale`, `DOPunchScale` | Done |
+| 12 | FLIP island | Ball spins, mint burst, sound | Ball lands on FLIP | `DORotate` | Done |
+| 13 | Illegal click | Island shakes and flashes red, a red label floats up next to it, hint text turns red, error sound | Wrong island clicked | `DOShakeAnchorPos`, `DOAnchorPosY`, `DOVirtual.Float` | Done |
+| 14 | Reachable islands | Mint outline breathes, hovered island grows, a soft ring shows the jump range | Always / mouse over | `DOVirtual.Float`, `DOScale`, `DOFade` | Done |
+| 15 | Moves | A dot pops when a move is spent, the bar pulses when 2 are left | Every jump | `DOPunchScale` | Done |
+| 16 | Hint and tutorial | Pulsing guide ring on the next island | Hint / board 1 | `DOScale`, `DOFade` | Done |
+| 17 | Win | Confetti, burst at FINISH, jingle, stars pop in one after another | Board cleared | `DOScale`, `DOAnchorPos` | Done |
+| 18 | Lose | Board shakes, ball fades, sad sound | Out of moves | `DOShakeAnchorPos`, `DOFade` | Done |
+| 19 | Pause / Result dialog | Dim fades in, panel scales in with a bounce | Pause, win or lose | `DOScale`, `DOFade` | Done |
+| 20 | Background | Soft dots drift slowly | Always | `DOAnchorPos` + Yoyo | Done |
+
+All sound effects (click, hop, land, flip, error, undo, hint, star, win jingle) are synthesized in code.
 
 ## 9. Playtest
 
-(Filled in class on 17 December.)
+Class playtest on 17 December. About 10 classmates played the game, and 3 to 5 of them gave comments.
 
-- **Tester:**
+- **Tester:** Mustafa, Zeynep, Kerem and Akış.
 - **What confused them:**
+  - Mustafa could not see how far the ball can jump, so he could not tell which islands to aim for.
+  - Akış said the error message for a wrong or too-far island appears at the bottom and disappears within seconds. They were looking at the islands, so they never saw it.
+  - Mustafa said the game cannot be played fast: no matter how quickly he clicked, the game waited for the hop animation to finish.
 - **What they liked:**
+  - Zeynep found the game cute and liked it.
+  - Kerem said it hooked him because it feels like solving a puzzle.
 - **What I changed after the test:**
+  - A soft mint ring now surrounds the ball and shows its jump range. It moves with the ball and hides while the ball is in the air.
+  - The error now also pops up as a short red label ("TOO FAR" or "WRONG COLOR") right next to the clicked island. The bottom message stays red for 2.2 seconds instead of 0.9.
+  - A hop is shorter (0.27 s instead of 0.38 s, with a shorter squash before and after). A click during a hop is remembered and played as soon as the ball lands, so fast clicking no longer gets ignored.
+
+I also fixed a few things I found myself while reviewing the code, not from the playtest: the lose screen no longer tells the player to undo, a plain restart keeps the hint cost, Esc during an animation opens the pause menu afterwards, and a red "Dead end" message appears when the goal can no longer be reached.
 
 ## 10. AI Use
 
-Claude Code (Anthropic) was used to brainstorm the game idea, write the C# scripts, generate the UI images with code, set up the Unity scenes and draft this README.
+Claude Code (Anthropic) was used to brainstorm the game idea, write C# scripts, generate the first UI images with code, set up the Unity scenes and write this README. OpenAI Codex was used for the Milestone 2 splash transitions, settings controls, synthesized menu music and the first version of the Shadow Hop rules, island graphics and three board layouts, all from the author's design. Claude Code later renamed the project to Shadow Hop, designed the UI kit in Figma, wrote the sprite import and juice code, added the undo and hint helpers, generated boards 4 and 5 and checked every board for solvability.
 
 ## 11. Credits & Licences
 
@@ -104,15 +133,4 @@ Claude Code (Anthropic) was used to brainstorm the game idea, write the C# scrip
 | DOTween | [dotween.demigiant.com](https://dotween.demigiant.com/) | [DOTween licence](https://dotween.demigiant.com/license.php) |
 | TextMesh Pro | Unity Technologies | Unity Companion License |
 
-UI images in `Assets/Art/UI/` were generated for this project.
-
-### Moodboard references (Figma only, not used in the game)
-
-| Image | Source | Rights |
-|---|---|---|
-| Temple Run screenshot | [App Store](https://apps.apple.com/us/app/temple-run/id420009108) | © its publisher, reference only |
-| Pac-Man Championship Edition DX+ cover | [Steam](https://store.steampowered.com/app/236450/) | © Bandai Namco, reference only |
-| Hades cover | [Steam](https://store.steampowered.com/app/1145360/) | © Supergiant Games, reference only |
-| Tomb of the Mask screenshot | [App Store](https://apps.apple.com/us/app/tomb-of-the-mask-pixel-maze/id1057889290) | © its publisher, reference only |
-| Spelunky 2 cover | [Steam](https://store.steampowered.com/app/418530/) | © Mossmouth, reference only |
-| Egyptian tomb wall painting | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Egyptian_tomb_wall-painting_-_Egyptian_Collections,_Vol._XI_(1826-1838),_f.118_-_BL_Add_MS_29822.jpg) | CC0 |
+The menu loop `Assets/Audio/ShadowTheme.wav` and all sound effects were synthesized for this project. The UI sprite sheet and the background were drawn in Figma for this project.
