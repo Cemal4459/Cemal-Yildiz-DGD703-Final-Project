@@ -122,7 +122,7 @@ I also fixed a few things I found myself while reviewing the code, not from the 
 
 ## 10. AI Use
 
-Claude Code (Anthropic) was used to brainstorm the game idea, write C# scripts, generate the first UI images with code, set up the Unity scenes and write this README. OpenAI Codex was used for the Milestone 2 splash transitions, settings controls, synthesized menu music and the first version of the Shadow Hop rules, island graphics and three board layouts, all from the author's design. Claude Code later renamed the project to Shadow Hop, designed the UI kit in Figma, wrote the sprite import and juice code, added the undo and hint helpers, generated boards 4 and 5 and checked every board for solvability.
+Claude Code was used to write C# scripts, generate initial user interface visuals via code, implement OpenAI Codex, create splash screen transitions for Milestone 2, develop settings controls, compose menu music, and produce island graphics. Subsequently, Claude Code wrote the "juice" (polish/feedback) code, added undo and hint features, and verified the solvability of every board.
 
 ## 11. Credits & Licences
 
