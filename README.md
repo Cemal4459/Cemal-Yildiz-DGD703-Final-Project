@@ -132,7 +132,7 @@ I also fixed a few things I found myself while reviewing the code, not from the 
 
 ## 10. AI Use
 
-Claude Code was used to write C# scripts, generate initial user interface visuals via code, implement OpenAI Codex, create splash screen transitions for Milestone 2, develop settings controls, compose menu music, and produce island graphics. Subsequently, Claude Code wrote the "juice" (polish/feedback) code, added undo and hint features, and verified the solvability of every board. Before the final submission it reviewed the project against the brief, added the three quality levels and the button prefabs, renamed the sprites, fixed the layout for narrow windows, drew the screen flow on the Figma board, collected the moodboard images and suggested the inspiration games in section 4.
+Claude Code was used to write C# scripts, generate initial user interface visuals via code, implement Milestone 2 splash screen transitions, create settings controls, produce synthesized menu music, and develop island graphics. Subsequently, Claude Code wrote the "juice" (polish/feedback) code, added undo and hint features, and verified the solvability of each board.
 
 ## 11. Credits & Licences
 
