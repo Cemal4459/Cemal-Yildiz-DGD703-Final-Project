@@ -15,6 +15,8 @@ public class ShadowHop : MonoBehaviour
     [SerializeField] private TMP_FontAsset font;
     [SerializeField] private TMP_FontAsset titleFont;
     [SerializeField] private AudioClip music;
+    [SerializeField] private Button menuButtonPrefab;
+    [SerializeField] private Button iconButtonPrefab;
 
     private enum Ink { White, Black, Switch }
     private enum Modal { None, Pause, Result }
@@ -65,7 +67,7 @@ public class ShadowHop : MonoBehaviour
             new Land(207,28,B), new Land(600,-20,W) } },
     };
 
-    private RectTransform stage, board, paths, modal, ballRt, shadowRt, movesPill, guideRing, rangeRing;
+    private RectTransform ambient, stage, board, paths, modal, ballRt, shadowRt, movesPill, guideRing, rangeRing;
     private Image ballImg, ballIndicator;
     private TMP_Text heading, scoreText, hint, watermark;
     private Image[] pips = new Image[0];
@@ -117,10 +119,18 @@ public class ShadowHop : MonoBehaviour
         layer.anchorMin = Vector2.zero;
         layer.anchorMax = Vector2.one;
         layer.offsetMin = layer.offsetMax = Vector2.zero;
-        for (int i = 0; i < 16; i++)
+        if (ambient)
+        {
+            // Rebuilt after the settings close, because the quality level sets the number of dots.
+            layer.SetSiblingIndex(ambient.GetSiblingIndex());
+            Destroy(ambient.gameObject);
+        }
+        ambient = layer;
+        int count = Mathf.RoundToInt(16 * Fx.Detail);
+        for (int i = 0; i < count; i++)
         {
             var start = new Vector2(Random.Range(-900f, 900f), Random.Range(-500f, 500f));
-            var mote = UiKit.Picture("Mote", layer, "dot", start, Vector2.one * Random.Range(30f, 110f),
+            var mote = UiKit.Picture("Mote", layer, "UI_Effect_Dot", start, Vector2.one * Random.Range(30f, 110f),
                 new Color(1f, 1f, 1f, Random.Range(.04f, .1f)));
             mote.rectTransform.DOAnchorPos(start + new Vector2(Random.Range(-70f, 70f), Random.Range(60f, 150f)), Random.Range(5f, 9f))
                 .SetEase(Ease.InOutSine).SetLoops(-1, LoopType.Yoyo).SetUpdate(true).SetLink(mote.gameObject);
@@ -130,49 +140,57 @@ public class ShadowHop : MonoBehaviour
     private void BuildHud()
     {
         watermark = UiKit.Label("", stage, Vector2.zero, 900, 520, new Color(1f, 1f, 1f, 0f), font, TextAlignmentOptions.Center, true);
+        watermark.name = "WatermarkText";
         watermark.transform.SetAsFirstSibling();
 
-        var levelPill = UiKit.Picture("LevelPill", stage, "pill", new Vector2(-530, 395), new Vector2(480, 96));
+        var levelPill = UiKit.Picture("LevelPill", stage, "UI_Panel_Pill", new Vector2(-530, 395), new Vector2(480, 96));
         heading = UiKit.Label("", levelPill.rectTransform, new Vector2(0, 4), 450, 32, UiKit.Ivory, font, TextAlignmentOptions.Center, true);
+        heading.name = "LevelText";
 
-        movesPill = UiKit.Picture("MovesPill", stage, "pill", new Vector2(25, 395), new Vector2(400, 96)).rectTransform;
-        ballIndicator = UiKit.Picture("BallColor", movesPill, "ball_white", Vector2.zero, new Vector2(56, 56));
+        movesPill = UiKit.Picture("MovesPill", stage, "UI_Panel_Pill", new Vector2(25, 395), new Vector2(400, 96)).rectTransform;
+        ballIndicator = UiKit.Picture("BallColor", movesPill, "UI_Ball_White", Vector2.zero, new Vector2(56, 56));
 
-        var scorePill = UiKit.Picture("ScorePill", stage, "pill", new Vector2(570, 395), new Vector2(330, 96));
+        var scorePill = UiKit.Picture("ScorePill", stage, "UI_Panel_Pill", new Vector2(570, 395), new Vector2(330, 96));
         scoreText = UiKit.Label("", scorePill.rectTransform, new Vector2(0, 4), 300, 34, UiKit.Mint, font, TextAlignmentOptions.Center, true);
+        scoreText.name = "ScoreText";
 
         hint = UiKit.Label("", stage, new Vector2(0, -336), 1450, 30, UiKit.Ivory, font);
+        hint.name = "HintText";
 
-        MakeIcon("icon_restart", new Vector2(-225, -412), "RESTART  R", () => Begin(level, true));
-        MakeIcon("icon_undo", new Vector2(-75, -412), "UNDO  U", Undo);
-        MakeIcon("icon_hint", new Vector2(75, -412), "HINT  H", Hint);
-        MakeIcon("icon_pause", new Vector2(225, -412), "PAUSE  ESC", Pause);
+        MakeIcon("Restart", new Vector2(-225, -412), "RESTART  R", () => Begin(level, true));
+        MakeIcon("Undo", new Vector2(-75, -412), "UNDO  U", Undo);
+        MakeIcon("Hint", new Vector2(75, -412), "HINT  H", Hint);
+        MakeIcon("Pause", new Vector2(225, -412), "PAUSE  ESC", Pause);
     }
 
-    private void MakeIcon(string icon, Vector2 pos, string caption, UnityEngine.Events.UnityAction action)
+    private void MakeIcon(string id, Vector2 pos, string caption, UnityEngine.Events.UnityAction action)
     {
-        var bg = UiKit.Picture(icon + "Button", stage, "iconbtn", pos, new Vector2(96, 96), Color.white, true);
-        var button = bg.gameObject.AddComponent<Button>();
-        button.transition = Selectable.Transition.None;
-        button.targetGraphic = bg;
+        var button = Instantiate(iconButtonPrefab, stage, false);
+        button.name = id + "Button";
+        ((RectTransform)button.transform).anchoredPosition = pos;
         button.onClick.AddListener(action);
-        bg.gameObject.AddComponent<ButtonPunch>();
-        UiKit.Picture("Icon", bg.rectTransform, icon, new Vector2(0, 5), new Vector2(50, 50));
-        UiKit.Label(caption, bg.rectTransform, new Vector2(0, -70), 220, 18, UiKit.Muted, font);
+        button.transform.Find("Icon").GetComponent<Image>().sprite = UiKit.Sprite("UI_Icon_" + id);
+        button.GetComponentInChildren<TMP_Text>().text = caption;
     }
 
     private Button MakeButton(string label, string sprite, Transform parent, Vector2 pos, Vector2 size, Color labelColor,
         UnityEngine.Events.UnityAction action)
     {
-        var img = UiKit.Picture(label + "Button", parent, sprite, pos, size, Color.white, true);
-        img.pixelsPerUnitMultiplier = Mathf.Max(1f, 480f / size.x);
-        var button = img.gameObject.AddComponent<Button>();
-        button.transition = Selectable.Transition.None;
-        button.targetGraphic = img;
+        var button = Instantiate(menuButtonPrefab, parent, false);
+        // "NEXT LEVEL" becomes NextLevelButton.
+        button.name = System.Globalization.CultureInfo.InvariantCulture.TextInfo.ToTitleCase(label.ToLowerInvariant()).Replace(" ", "") + "Button";
+        var rt = (RectTransform)button.transform;
+        rt.anchoredPosition = pos;
+        rt.sizeDelta = size;
+        button.image.sprite = UiKit.Sprite(sprite);
+        button.image.pixelsPerUnitMultiplier = Mathf.Max(1f, 480f / size.x);
         button.onClick.AddListener(action);
-        img.gameObject.AddComponent<ButtonPunch>();
-        UiKit.Label(label, img.rectTransform, new Vector2(0, size.y * .04f), size.x - 40, size.y * .36f, labelColor, font,
-            TextAlignmentOptions.Center, true);
+        var text = button.GetComponentInChildren<TMP_Text>();
+        text.text = label;
+        text.color = labelColor;
+        text.fontSize = size.y * .36f;
+        text.rectTransform.anchoredPosition = new Vector2(0, size.y * .04f);
+        text.rectTransform.sizeDelta = new Vector2(size.x - 40, size.y * .576f);
         return button;
     }
 
@@ -186,7 +204,6 @@ public class ShadowHop : MonoBehaviour
         if (keys.escapeKey.wasPressedThisFrame)
         {
             if (modalKind == Modal.Pause) CloseModal();
-            else if (busy && !modal) pauseQueued = true;
             else Pause();
         }
         if (pauseQueued && !busy && !modal)
@@ -230,9 +247,9 @@ public class ShadowHop : MonoBehaviour
 
         board = UiKit.Box("Islands", stage, new Vector2(0, 10), new Vector2(1500, 650));
         paths = UiKit.Box("ReachablePaths", board, Vector2.zero, new Vector2(1500, 650));
-        guideRing = UiKit.Picture("Guide", board, "ring", Vector2.zero, Vector2.one * 250, UiKit.Mint).rectTransform;
+        guideRing = UiKit.Picture("Guide", board, "UI_Effect_Ring", Vector2.zero, Vector2.one * 250, UiKit.Mint).rectTransform;
         guideRing.gameObject.SetActive(false);
-        rangeRing = UiKit.Picture("Range", board, "ring", Vector2.zero, Vector2.one * Range * 2f, UiKit.Mint).rectTransform;
+        rangeRing = UiKit.Picture("Range", board, "UI_Effect_Ring", Vector2.zero, Vector2.one * Range * 2f, UiKit.Mint).rectTransform;
         rangeRing.SetAsFirstSibling();
         rangeRing.gameObject.SetActive(false);
 
@@ -274,8 +291,8 @@ public class ShadowHop : MonoBehaviour
             Fx.PopIn(rt, delay);
         }
 
-        shadowRt = UiKit.Picture("BallShadow", board, "shadow", Rest(0) + ShadowOffset, new Vector2(150, 60), Color.white).rectTransform;
-        ballImg = UiKit.Picture("Ball", board, "ball_white", Rest(0), new Vector2(76, 76));
+        shadowRt = UiKit.Picture("BallShadow", board, "UI_Ball_Shadow", Rest(0) + ShadowOffset, new Vector2(150, 60), Color.white).rectTransform;
+        ballImg = UiKit.Picture("Ball", board, "UI_Ball_White", Rest(0), new Vector2(76, 76));
         ballRt = ballImg.rectTransform;
 
         BuildPips();
@@ -314,7 +331,7 @@ public class ShadowHop : MonoBehaviour
         ballIndicator.rectTransform.anchoredPosition = new Vector2(-width / 2f + 62, 4);
         pips = new Image[count];
         for (int i = 0; i < count; i++)
-            pips[i] = UiKit.Picture("Pip", movesPill, "ball_white", new Vector2(-width / 2f + 128 + i * 46, 4), Vector2.one * 34);
+            pips[i] = UiKit.Picture("Pip", movesPill, "UI_Ball_White", new Vector2(-width / 2f + 128 + i * 46, 4), Vector2.one * 34);
     }
 
     private void UpdatePips(bool animate)
@@ -323,7 +340,7 @@ public class ShadowHop : MonoBehaviour
         for (int i = 0; i < pips.Length; i++)
         {
             bool filled = i < moves;
-            pips[i].sprite = UiKit.Sprite(filled ? "ball_white" : "iconbtn");
+            pips[i].sprite = UiKit.Sprite(filled ? "UI_Ball_White" : "UI_Button_Icon");
             pips[i].color = filled ? (low ? UiKit.Danger : Color.white) : new Color(1f, 1f, 1f, .55f);
         }
         if (!animate) return;
@@ -360,7 +377,7 @@ public class ShadowHop : MonoBehaviour
 
     private void Refresh()
     {
-        string sprite = ink == Ink.White ? "ball_white" : "ball_black";
+        string sprite = ink == Ink.White ? "UI_Ball_White" : "UI_Ball_Black";
         ballImg.sprite = UiKit.Sprite(sprite);
         ballIndicator.sprite = UiKit.Sprite(sprite);
         foreach (Transform child in paths) Destroy(child.gameObject);
@@ -383,7 +400,7 @@ public class ShadowHop : MonoBehaviour
             for (int step = 1; step <= 5; step++)
             {
                 var position = Vector2.Lerp(lands[current].position, lands[i].position, step / 6f);
-                UiKit.Picture("Step", paths, "dot", position, Vector2.one * 16, new Color(UiKit.Mint.r, UiKit.Mint.g, UiKit.Mint.b, .9f));
+                UiKit.Picture("Step", paths, "UI_Effect_Dot", position, Vector2.one * 16, new Color(UiKit.Mint.r, UiKit.Mint.g, UiKit.Mint.b, .9f));
             }
         }
         ShowRange();
@@ -533,7 +550,7 @@ public class ShadowHop : MonoBehaviour
     private void FlipBall(Vector2 spot)
     {
         ink = ink == Ink.White ? Ink.Black : Ink.White;
-        ballImg.sprite = UiKit.Sprite(ink == Ink.White ? "ball_white" : "ball_black");
+        ballImg.sprite = UiKit.Sprite(ink == Ink.White ? "UI_Ball_White" : "UI_Ball_Black");
         ballRt.DOLocalRotate(new Vector3(0, 0, 360f), .5f, RotateMode.FastBeyond360).SetEase(Ease.OutCubic).SetUpdate(true).SetLink(ballRt.gameObject);
         Fx.Burst(board, spot + new Vector2(0, 16), UiKit.Mint, 14, 150f, 24f);
         Sfx.Play("flip");
@@ -702,13 +719,13 @@ public class ShadowHop : MonoBehaviour
         {
             for (int i = 0; i < 3; i++)
             {
-                var star = UiKit.Picture("Star", panel, "star_off", new Vector2(-150 + i * 150, 160), Vector2.one * 130);
+                var star = UiKit.Picture("Star", panel, "UI_Icon_StarOff", new Vector2(-150 + i * 150, 160), Vector2.one * 130);
                 if (i >= stars) continue;
                 int index = i;
                 DOVirtual.DelayedCall(.45f + index * .28f, () =>
                 {
                     if (!star) return;
-                    star.sprite = UiKit.Sprite("star_on");
+                    star.sprite = UiKit.Sprite("UI_Icon_StarOn");
                     star.rectTransform.localScale = Vector3.one * 1.7f;
                     star.rectTransform.DOScale(1f, .4f).SetEase(Ease.OutBack).SetUpdate(true).SetLink(star.gameObject);
                     Fx.Burst(panel, star.rectTransform.anchoredPosition, UiKit.Gold, 10, 110f, 20f);
@@ -725,15 +742,18 @@ public class ShadowHop : MonoBehaviour
         }
         else
         {
-            UiKit.Label("The ball got stuck. Try another route from the start.", panel, new Vector2(0, 120), 860, 30, UiKit.Ivory, font);
+            string advice = moves == 0
+                ? "You used every move. Try a shorter route."
+                : "The ball got stuck. Try another route from the start.";
+            UiKit.Label(advice, panel, new Vector2(0, 120), 860, 30, UiKit.Ivory, font);
             UiKit.Label("Score  " + levelScore, panel, new Vector2(0, 60), 860, 30, UiKit.Muted, font);
         }
 
-        MakeButton(won ? (last ? "PLAY AGAIN" : "NEXT LEVEL") : "TRY AGAIN", "btn_mint", panel, new Vector2(0, -115), new Vector2(440, 125),
+        MakeButton(won ? (last ? "PLAY AGAIN" : "NEXT LEVEL") : "TRY AGAIN", "UI_Button_Mint", panel, new Vector2(0, -115), new Vector2(440, 125),
             UiKit.Ink, () => Begin(won && !last ? level + 1 : won ? 0 : level));
         if (won)
-            MakeButton("REPLAY", "btn_ivory", panel, new Vector2(-205, -255), new Vector2(380, 108), UiKit.Ink, () => Begin(level));
-        MakeButton("MAIN MENU", "btn_ink", panel, new Vector2(won ? 205 : 0, -255), new Vector2(380, 108), UiKit.Ivory,
+            MakeButton("REPLAY", "UI_Button_Ivory", panel, new Vector2(-205, -255), new Vector2(380, 108), UiKit.Ink, () => Begin(level));
+        MakeButton("MAIN MENU", "UI_Button_Ink", panel, new Vector2(won ? 205 : 0, -255), new Vector2(380, 108), UiKit.Ivory,
             () => SceneFader.Go("MainMenu"));
     }
 
@@ -750,7 +770,7 @@ public class ShadowHop : MonoBehaviour
         var dim = modal.gameObject.AddComponent<Image>();
         dim.color = new Color(.04f, .06f, .1f, 0f);
         dim.DOFade(.66f, .2f).SetUpdate(true).SetLink(modal.gameObject);
-        var panel = UiKit.Picture("Panel", modal, "panel", Vector2.zero, panelSize, Color.white, true).rectTransform;
+        var panel = UiKit.Picture("Panel", modal, "UI_Panel_Window", Vector2.zero, panelSize, Color.white, true).rectTransform;
         panel.localScale = Vector3.one * .82f;
         panel.DOScale(1f, .34f).SetEase(Ease.OutBack).SetUpdate(true).SetLink(panel.gameObject);
         Sfx.Play("whoosh");
@@ -766,15 +786,21 @@ public class ShadowHop : MonoBehaviour
 
     private void Pause()
     {
-        if (busy || modal) return;
+        if (modal) return;
+        if (busy)
+        {
+            // Pressed during a hop or the board intro: Update opens the menu as soon as the ball lands.
+            pauseQueued = true;
+            return;
+        }
         var panel = OpenModal(Modal.Pause, new Vector2(760, 820));
         UiKit.Label("PAUSED", panel, new Vector2(0, 270), 640, 70, UiKit.Ivory, titleFont, TextAlignmentOptions.Center, true);
-        MakeButton("RESUME", "btn_mint", panel, new Vector2(0, 100), new Vector2(440, 125), UiKit.Ink, CloseModal);
-        MakeButton("SETTINGS", "btn_ivory", panel, new Vector2(0, -35), new Vector2(440, 125), UiKit.Ink, () =>
+        MakeButton("RESUME", "UI_Button_Mint", panel, new Vector2(0, 100), new Vector2(440, 125), UiKit.Ink, CloseModal);
+        MakeButton("SETTINGS", "UI_Button_Ivory", panel, new Vector2(0, -35), new Vector2(440, 125), UiKit.Ink, () =>
         {
             if (!settingsOpen) StartCoroutine(OpenPauseSettings());
         });
-        MakeButton("MAIN MENU", "btn_ink", panel, new Vector2(0, -170), new Vector2(440, 125), UiKit.Ivory, () => SceneFader.Go("MainMenu"));
+        MakeButton("MAIN MENU", "UI_Button_Ink", panel, new Vector2(0, -170), new Vector2(440, 125), UiKit.Ivory, () => SceneFader.Go("MainMenu"));
         UiKit.Label("R restart     U undo     H hint", panel, new Vector2(0, -275), 640, 24, UiKit.Muted, font);
     }
 
@@ -804,6 +830,7 @@ public class ShadowHop : MonoBehaviour
         }
         yield return SceneManager.UnloadSceneAsync(menuScene);
         foreach (var root in hidden) root.SetActive(true);
+        BuildAmbient();
         if (musicSource)
         {
             musicSource.mute = PlayerPrefs.GetInt("ShadowHop.Music", 1) == 0;

@@ -250,6 +250,7 @@ GameObject:
   - component: {fileID: 239295898}
   - component: {fileID: 239295900}
   - component: {fileID: 239295899}
+  - component: {fileID: 239295901}
   m_Layer: 0
   m_Name: Background
   m_TagString: Untagged
@@ -272,7 +273,7 @@ RectTransform:
   m_Father: {fileID: 1340278271}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -314,6 +315,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 239295897}
   m_CullTransparentMesh: 1
+--- !u!114 &239295901
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 239295897}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86710e43de46f6f4bac7c8e50813a599, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.AspectRatioFitter
+  m_AspectMode: 4
+  m_AspectRatio: 1.7777778
 --- !u!114 &254447178
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -640,6 +655,8 @@ MonoBehaviour:
   font: {fileID: 11400000, guid: 52cc9a05a92906c4a863682507a93088, type: 2}
   titleFont: {fileID: 11400000, guid: 66866810de05bd7458f13848312ee7b4, type: 2}
   music: {fileID: 8300000, guid: 776125224ae6550459457fa81f75f577, type: 3}
+  menuButtonPrefab: {fileID: 1752619041854917744, guid: 43e0afb443973ee46b87e4ec4ca5ad6b, type: 3}
+  iconButtonPrefab: {fileID: 3652729308924929605, guid: 21346c6e4b880f149a5f39f47ed85be9, type: 3}
 --- !u!4 &2106975602
 Transform:
   m_ObjectHideFlags: 0

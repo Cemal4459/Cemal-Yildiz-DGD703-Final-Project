@@ -5,6 +5,9 @@ using UnityEngine.UI;
 // Reusable "juice": particle bursts, ripples, confetti, shakes and the squash-and-stretch ball hop.
 public static class Fx
 {
+    // Share of the particles to spawn: Low 1/3, Medium 2/3, High all of them.
+    public static float Detail => (QualitySettings.GetQualityLevel() + 1f) / QualitySettings.names.Length;
+
     private static Image Spawn(RectTransform parent, string sprite, Vector2 pos, Vector2 size, Color color)
     {
         var img = UiKit.Picture("Fx", parent, sprite, pos, size, color);
@@ -22,12 +25,13 @@ public static class Fx
 
     public static void Burst(RectTransform parent, Vector2 pos, Color color, int count = 10, float distance = 120f, float size = 22f)
     {
+        count = Mathf.CeilToInt(count * Detail);
         for (int i = 0; i < count; i++)
         {
             float angle = (i + Random.value) / count * Mathf.PI * 2f;
             float travel = distance * Random.Range(.55f, 1.1f);
             float time = Random.Range(.35f, .6f);
-            var img = Spawn(parent, "dot", pos, Vector2.one * size * Random.Range(.6f, 1.3f), color);
+            var img = Spawn(parent, "UI_Effect_Dot", pos, Vector2.one * size * Random.Range(.6f, 1.3f), color);
             var rt = img.rectTransform;
             rt.DOAnchorPos(pos + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * travel, time)
                 .SetEase(Ease.OutCubic).SetUpdate(true).SetLink(rt.gameObject);
@@ -38,7 +42,7 @@ public static class Fx
 
     public static void Ripple(RectTransform parent, Vector2 pos, Color color, float size = 150f)
     {
-        var img = Spawn(parent, "ring", pos, Vector2.one * size, color);
+        var img = Spawn(parent, "UI_Effect_Ring", pos, Vector2.one * size, color);
         var rt = img.rectTransform;
         rt.localScale = Vector3.one * .3f;
         rt.DOScale(1.35f, .55f).SetEase(Ease.OutCubic).SetUpdate(true).SetLink(rt.gameObject);
@@ -47,7 +51,7 @@ public static class Fx
 
     public static void Trail(RectTransform parent, Vector2 pos, Color color)
     {
-        var img = Spawn(parent, "dot", pos, Vector2.one * 30f, color);
+        var img = Spawn(parent, "UI_Effect_Dot", pos, Vector2.one * 30f, color);
         var rt = img.rectTransform;
         rt.DOScale(.2f, .4f).SetUpdate(true).SetLink(rt.gameObject);
         FadeAndDestroy(img, .4f);
@@ -55,6 +59,7 @@ public static class Fx
 
     public static void Confetti(RectTransform parent, float width, float top, float bottom, int count = 70)
     {
+        count = Mathf.CeilToInt(count * Detail);
         Color[] palette = { UiKit.Mint, UiKit.Ivory, UiKit.Gold, new Color32(120, 170, 255, 255) };
         for (int i = 0; i < count; i++)
         {
@@ -62,8 +67,8 @@ public static class Fx
             var color = palette[Random.Range(0, palette.Length)];
             float x = Random.Range(-width / 2f, width / 2f);
             var img = star
-                ? Spawn(parent, "star_on", new Vector2(x, top + Random.Range(0, 200)), Vector2.one * Random.Range(26, 42), color)
-                : Spawn(parent, "dot", new Vector2(x, top + Random.Range(0, 200)), Vector2.one * Random.Range(14, 28), color);
+                ? Spawn(parent, "UI_Icon_StarOn", new Vector2(x, top + Random.Range(0, 200)), Vector2.one * Random.Range(26, 42), color)
+                : Spawn(parent, "UI_Effect_Dot", new Vector2(x, top + Random.Range(0, 200)), Vector2.one * Random.Range(14, 28), color);
             var rt = img.rectTransform;
             float time = Random.Range(1.6f, 2.8f);
             float delay = Random.Range(0f, .5f);

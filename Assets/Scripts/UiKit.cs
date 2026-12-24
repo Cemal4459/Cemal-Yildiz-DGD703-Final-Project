@@ -3,7 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Runtime access to the sprites that were designed in Figma (Assets/Resources/UI/UI_Kit.png)
+// Runtime access to the sprites that were designed in Figma (Assets/Art/UI/Resources/UI_Kit.png)
 // and a few helpers that build widgets in the shared Shadow Hop look.
 public static class UiKit
 {
@@ -21,7 +21,7 @@ public static class UiKit
         if (sprites == null)
         {
             sprites = new Dictionary<string, Sprite>();
-            foreach (var s in Resources.LoadAll<Sprite>("UI/UI_Kit")) sprites[s.name] = s;
+            foreach (var s in Resources.LoadAll<Sprite>("UI_Kit")) sprites[s.name] = s;
         }
         return sprites.TryGetValue(name, out var found) ? found : null;
     }

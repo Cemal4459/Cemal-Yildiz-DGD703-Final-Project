@@ -69,7 +69,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 4096
+    maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 0
@@ -97,7 +97,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: btn_ivory
+      name: UI_Button_Ivory
       rect:
         serializedVersion: 2
         x: 16
@@ -119,7 +119,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: btn_mint
+      name: UI_Button_Mint
       rect:
         serializedVersion: 2
         x: 528
@@ -141,7 +141,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: btn_ink
+      name: UI_Button_Ink
       rect:
         serializedVersion: 2
         x: 1040
@@ -163,7 +163,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: btn_ghost
+      name: UI_Button_Ghost
       rect:
         serializedVersion: 2
         x: 1552
@@ -185,7 +185,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: panel
+      name: UI_Panel_Window
       rect:
         serializedVersion: 2
         x: 16
@@ -207,7 +207,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: pill
+      name: UI_Panel_Pill
       rect:
         serializedVersion: 2
         x: 848
@@ -229,7 +229,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iconbtn
+      name: UI_Button_Icon
       rect:
         serializedVersion: 2
         x: 1300
@@ -251,7 +251,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iconbtn_hi
+      name: UI_Button_IconHighlight
       rect:
         serializedVersion: 2
         x: 1460
@@ -273,7 +273,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: slider_bg
+      name: UI_Slider_Background
       rect:
         serializedVersion: 2
         x: 848
@@ -295,7 +295,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: slider_fill
+      name: UI_Slider_Fill
       rect:
         serializedVersion: 2
         x: 848
@@ -317,7 +317,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: knob
+      name: UI_Slider_Knob
       rect:
         serializedVersion: 2
         x: 1480
@@ -339,7 +339,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: toggle_box
+      name: UI_Toggle_Box
       rect:
         serializedVersion: 2
         x: 1568
@@ -361,7 +361,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: toggle_check
+      name: UI_Toggle_Check
       rect:
         serializedVersion: 2
         x: 1664
@@ -383,7 +383,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: dropdown_bg
+      name: UI_Dropdown_Background
       rect:
         serializedVersion: 2
         x: 848
@@ -405,7 +405,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: arrow
+      name: UI_Icon_Arrow
       rect:
         serializedVersion: 2
         x: 1400
@@ -427,7 +427,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: star_on
+      name: UI_Icon_StarOn
       rect:
         serializedVersion: 2
         x: 1480
@@ -449,7 +449,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: star_off
+      name: UI_Icon_StarOff
       rect:
         serializedVersion: 2
         x: 1600
@@ -471,7 +471,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: icon_pause
+      name: UI_Icon_Pause
       rect:
         serializedVersion: 2
         x: 16
@@ -493,7 +493,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: icon_restart
+      name: UI_Icon_Restart
       rect:
         serializedVersion: 2
         x: 144
@@ -515,7 +515,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: icon_undo
+      name: UI_Icon_Undo
       rect:
         serializedVersion: 2
         x: 272
@@ -537,7 +537,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: icon_hint
+      name: UI_Icon_Hint
       rect:
         serializedVersion: 2
         x: 400
@@ -559,7 +559,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: icon_home
+      name: UI_Icon_Home
       rect:
         serializedVersion: 2
         x: 528
@@ -581,7 +581,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: icon_gear
+      name: UI_Icon_Gear
       rect:
         serializedVersion: 2
         x: 656
@@ -603,7 +603,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: icon_back
+      name: UI_Icon_Back
       rect:
         serializedVersion: 2
         x: 784
@@ -625,7 +625,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: icon_close
+      name: UI_Icon_Close
       rect:
         serializedVersion: 2
         x: 912
@@ -647,7 +647,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ball_white
+      name: UI_Ball_White
       rect:
         serializedVersion: 2
         x: 16
@@ -669,7 +669,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ball_black
+      name: UI_Ball_Black
       rect:
         serializedVersion: 2
         x: 208
@@ -691,7 +691,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shadow
+      name: UI_Ball_Shadow
       rect:
         serializedVersion: 2
         x: 400
@@ -713,7 +713,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ring
+      name: UI_Effect_Ring
       rect:
         serializedVersion: 2
         x: 632
@@ -735,7 +735,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: dot
+      name: UI_Effect_Dot
       rect:
         serializedVersion: 2
         x: 920
@@ -770,36 +770,36 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      arrow: -2043017983467968750
-      ball_black: 6996661333844974973
-      ball_white: 2095086052346156746
-      btn_ghost: -1652302567218649783
-      btn_ink: -5107253745174744652
-      btn_ivory: 848356872388552776
-      btn_mint: -7790065618566130203
-      dot: 6311199445447666015
-      dropdown_bg: -6808600447848164111
-      icon_back: -965169538180240701
-      icon_close: 518828769069066840
-      icon_gear: -3074540673104715481
-      icon_hint: -5993318262114065082
-      icon_home: -8685332795733812696
-      icon_pause: -8757137802742049463
-      icon_restart: 1112825843742267972
-      icon_undo: 5520906910810616576
-      iconbtn: 5098345281135853182
-      iconbtn_hi: -555388829655614766
-      knob: 3690360514935886638
-      panel: -4147214026715712772
-      pill: -7765437334734324964
-      ring: -8113943000017674609
-      shadow: -209143576518600603
-      slider_bg: 3077827359711168777
-      slider_fill: 6740216671596873834
-      star_off: 2251408451446460217
-      star_on: -7891417761388661473
-      toggle_box: -4538724062398546879
-      toggle_check: 6461892926940761237
+      UI_Icon_Arrow: -2043017983467968750
+      UI_Ball_Black: 6996661333844974973
+      UI_Ball_White: 2095086052346156746
+      UI_Button_Ghost: -1652302567218649783
+      UI_Button_Ink: -5107253745174744652
+      UI_Button_Ivory: 848356872388552776
+      UI_Button_Mint: -7790065618566130203
+      UI_Effect_Dot: 6311199445447666015
+      UI_Dropdown_Background: -6808600447848164111
+      UI_Icon_Back: -965169538180240701
+      UI_Icon_Close: 518828769069066840
+      UI_Icon_Gear: -3074540673104715481
+      UI_Icon_Hint: -5993318262114065082
+      UI_Icon_Home: -8685332795733812696
+      UI_Icon_Pause: -8757137802742049463
+      UI_Icon_Restart: 1112825843742267972
+      UI_Icon_Undo: 5520906910810616576
+      UI_Button_Icon: 5098345281135853182
+      UI_Button_IconHighlight: -555388829655614766
+      UI_Slider_Knob: 3690360514935886638
+      UI_Panel_Window: -4147214026715712772
+      UI_Panel_Pill: -7765437334734324964
+      UI_Effect_Ring: -8113943000017674609
+      UI_Ball_Shadow: -209143576518600603
+      UI_Slider_Background: 3077827359711168777
+      UI_Slider_Fill: 6740216671596873834
+      UI_Icon_StarOff: 2251408451446460217
+      UI_Icon_StarOn: -7891417761388661473
+      UI_Toggle_Box: -4538724062398546879
+      UI_Toggle_Check: 6461892926940761237
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

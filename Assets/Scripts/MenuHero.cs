@@ -34,8 +34,8 @@ public class MenuHero : MonoBehaviour
             Fx.PopIn(tile.rectTransform, .2f + i * .12f);
             Fx.PopIn(shade.rectTransform, .2f + i * .12f);
         }
-        shadowRt = UiKit.Picture("BallShadow", root, "shadow", spots[0] + new Vector2(0, 16) + ShadowOffset, new Vector2(110, 44), Color.white).rectTransform;
-        ballImg = UiKit.Picture("Ball", root, "ball_white", spots[0] + new Vector2(0, 16), new Vector2(62, 62));
+        shadowRt = UiKit.Picture("BallShadow", root, "UI_Ball_Shadow", spots[0] + new Vector2(0, 16) + ShadowOffset, new Vector2(110, 44), Color.white).rectTransform;
+        ballImg = UiKit.Picture("Ball", root, "UI_Ball_White", spots[0] + new Vector2(0, 16), new Vector2(62, 62));
         ballRt = ballImg.rectTransform;
         StartCoroutine(Loop(spots));
     }
@@ -60,7 +60,7 @@ public class MenuHero : MonoBehaviour
                         if (next == 1)
                         {
                             black = !black;
-                            ballImg.sprite = UiKit.Sprite(black ? "ball_black" : "ball_white");
+                            ballImg.sprite = UiKit.Sprite(black ? "UI_Ball_Black" : "UI_Ball_White");
                             Fx.Burst((RectTransform)transform, spots[1] + new Vector2(0, 16), UiKit.Mint, 10, 110f, 18f);
                             Sfx.Play("flip", 1f, .35f);
                         }
