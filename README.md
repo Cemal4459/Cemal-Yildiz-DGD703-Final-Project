@@ -4,7 +4,8 @@
 
 **Name:** Cemal Yıldız · **Student No:** 240404008 · **GitHub:** [Cemal4459](https://github.com/Cemal4459)
 **Unity version:** 6000.3.10f1
-**Figma board:** [Shadow Hop UI Board](https://www.figma.com/design/ctPcwIq4bpsQng6DmVCdhN/Shadow-Hop-UI-Board) (page "Board" has the screens, page "UI Kit" has the sprites that are used in the game)
+**Figma board:** [Shadow Hop UI Board](https://www.figma.com/design/ctPcwIq4bpsQng6DmVCdhN/Shadow-Hop-UI-Board) (page "Board" has the moodboard, style guide, wireframes and screen flow, page "UI Kit" has the sprites that are used in the game)
+**Gameplay video:** [Video/Cemal-Yildiz-Gameplay.mp4](Video/Cemal-Yildiz-Gameplay.mp4)
 
 ## 1. Concept
 
@@ -34,6 +35,12 @@ Shadow Hop is a single-player PC puzzle game. A round ball starts every board as
 
 The two colors of the ball are the two colors of the game: ivory and ink-black on a deep slate background. Mint outlines mark the islands the ball can legally reach and a trail of dots shows the jump. The HUD keeps the board name, the moves left (one dot per move, they turn red when only two are left) and the score at the top, so the player never has to look away from the board. Every screen uses the same rounded buttons, panels, sliders and icons, which were designed in Figma and exported as one sprite sheet.
 
+**Inspiration**
+
+- **Monument Valley:** a calm screen with very little text and a decorative title font.
+- **Two Dots:** simple round shapes, a small flat palette and a limited number of moves that is always visible.
+- **Ikaruga:** two opposite colors that decide what the player can touch. In Shadow Hop, the ball can only land on its own color.
+
 ## 5. Style Guide
 
 | Item | Choice |
@@ -53,14 +60,17 @@ Assets/
               ButtonPunch, PointerHover, TitleBreathe,
               UiKit, Fx, Sfx, SceneFader
   Editor/     UiKitImporter (slices the Figma sprite sheet), ShadowHopSceneBuilder (applies the kit to the scenes)
-  Resources/UI/  UI_Kit.png (sprite sheet exported from Figma)
-  Art/UI/     UI_Background_Shadow.png (background exported from Figma)
+  Art/UI/     UI_Background_Shadow.png and Resources/UI_Kit.png (sprite sheet with all
+              buttons, panels and icons), both exported from Figma
+  Prefabs/    MenuButton (every text button), IconButton (round HUD buttons)
   Fonts/      font files and TMP font assets
   Audio/      ShadowTheme.wav (menu and game loop)
+Video/        Cemal-Yildiz-Gameplay.mp4
 ```
 
 - **Scenes in Build order:** 0 Splash · 1 MainMenu · 2 Game. All five boards live inside the Game scene.
-- **Naming:** PascalCase, no spaces, no Turkish characters.
+- **Naming:** PascalCase, no spaces, no Turkish characters. Sprites are named by type and purpose, for example `UI_Button_Mint` or `UI_Icon_Pause`.
+- `UI_Kit.png` sits in a `Resources` folder because the game loads its sprites by name while it runs.
 - DOTween stays in `Assets/Plugins/`, where it installs itself.
 
 ## 7. Screen List
@@ -69,10 +79,10 @@ Assets/
 |---|---|---|---|---|
 | 1 | Splash | Logo with a bouncing ball, loading bar | Main Menu (automatic) | Done |
 | 2 | Main Menu | Title, hopping ball, Play, Settings, Quit | Game, Settings | Done |
-| 3 | Settings | Volume slider, music toggle, quality dropdown, Back | Main Menu / Pause | Done |
+| 3 | Settings | Volume slider, music toggle, quality dropdown (Low, Medium and High change the amount of particles and background dots), Back | Main Menu / Pause | Done |
 | 4 | Game | Islands, ball, level, moves, score, Restart, Undo, Hint, Pause | Pause, Result | Done |
 | 5 | Pause | Resume, Settings, Main Menu | Game, Settings, Main Menu | Done |
-| 6 | Result | Stars, score, best score, Next level / Try again, Replay, Main Menu | Game, Main Menu | Done |
+| 6 | Game Over / Win (Result) | Stars, score, best score, Next level / Try again, Replay, Main Menu | Game, Main Menu | Done |
 
 ## 8. Juice List
 
@@ -122,7 +132,7 @@ I also fixed a few things I found myself while reviewing the code, not from the 
 
 ## 10. AI Use
 
-Claude Code was used to write C# scripts, generate initial user interface visuals via code, implement OpenAI Codex, create splash screen transitions for Milestone 2, develop settings controls, compose menu music, and produce island graphics. Subsequently, Claude Code wrote the "juice" (polish/feedback) code, added undo and hint features, and verified the solvability of every board.
+Claude Code was used to write C# scripts, generate initial user interface visuals via code, implement OpenAI Codex, create splash screen transitions for Milestone 2, develop settings controls, compose menu music, and produce island graphics. Subsequently, Claude Code wrote the "juice" (polish/feedback) code, added undo and hint features, and verified the solvability of every board. Before the final submission it reviewed the project against the brief, added the three quality levels and the button prefabs, renamed the sprites, fixed the layout for narrow windows, drew the screen flow on the Figma board, collected the moodboard images and suggested the inspiration games in section 4.
 
 ## 11. Credits & Licences
 
@@ -132,5 +142,9 @@ Claude Code was used to write C# scripts, generate initial user interface visual
 | Nunito font | [Google Fonts](https://fonts.google.com/specimen/Nunito) | [SIL Open Font License](Assets/Fonts/OFL-Nunito.txt) |
 | DOTween | [dotween.demigiant.com](https://dotween.demigiant.com/) | [DOTween licence](https://dotween.demigiant.com/license.php) |
 | TextMesh Pro | Unity Technologies | Unity Companion License |
+| Moodboard: Monument Valley screenshots | [Steam page](https://store.steampowered.com/app/1927720/), ustwo games | © the publisher, reference only, not used in the game |
+| Moodboard: Two Dots screenshots | [App Store page](https://apps.apple.com/us/app/two-dots-connect-the-colors/id880178264), Playdots | © the publisher, reference only, not used in the game |
+| Moodboard: Ikaruga screenshot | [Steam page](https://store.steampowered.com/app/253750/), Treasure | © the publisher, reference only, not used in the game |
+| Moodboard: Hitman GO screenshot | [Steam page](https://store.steampowered.com/app/427820/), Crystal Dynamics | © the publisher, reference only, not used in the game |
 
 The menu loop `Assets/Audio/ShadowTheme.wav` and all sound effects were synthesized for this project. The UI sprite sheet and the background were drawn in Figma for this project.
