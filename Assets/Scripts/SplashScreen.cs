@@ -24,9 +24,10 @@ public class SplashScreen : MonoBehaviour
         {
             float rest = logoBall.anchoredPosition.y;
             bounce = logoBall.DOAnchorPosY(rest + 70f, 0.34f).SetEase(Ease.OutQuad).SetLoops(-1, LoopType.Yoyo)
-                .SetUpdate(true).SetLink(gameObject);
+                .SetLink(gameObject);
         }
 
+        // Runs on game time, which Unity caps per frame, so a slow first frame cannot skip the animation.
         DOTween.Sequence()
             // 1. The logo scales up and fades in while the loading bar fills.
             .Append(logo.DOFade(1f, 0.45f))
@@ -37,13 +38,12 @@ public class SplashScreen : MonoBehaviour
             {
                 bounce?.Kill();
                 Sfx.Play("finish");
-                if (logoBall) logoBall.DOPunchScale(Vector3.one * 0.35f, 0.5f).SetUpdate(true).SetLink(gameObject);
+                if (logoBall) logoBall.DOPunchScale(Vector3.one * 0.35f, 0.5f).SetLink(gameObject);
             })
             .Append(loadingBar.DOPunchScale(Vector3.one * 0.12f, 0.4f))
             // 3. The screen fades out and the Main Menu opens by itself.
             .Append(screen.DOFade(0f, 0.45f))
             .AppendCallback(() => SceneManager.LoadScene("MainMenu"))
-            .SetUpdate(true)
             .SetLink(gameObject);
     }
 }
