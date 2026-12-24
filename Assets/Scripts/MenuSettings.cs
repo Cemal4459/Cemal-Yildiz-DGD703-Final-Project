@@ -15,7 +15,7 @@ public class MenuSettings : MonoBehaviour
 
     private const string VolumeKey = "ShadowHop.Volume";
     private const string MusicKey = "ShadowHop.Music";
-    private const string QualityKey = "ShadowHop.Quality";
+    private const string QualityKey = "ShadowHop.QualityLevel";
 
     private void Awake()
     {
